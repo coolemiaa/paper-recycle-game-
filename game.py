@@ -18,8 +18,8 @@ def draw():
     if gameover:
        screen.draw.text('game over!',fontsize=60,center=CENTER,color='white')
     elif gamecomplete:
-        screen.draw.text('you won!',fontsize=60,color='white')
-       
+        screen.draw.text('you won!',fontsize=60,center=CENTER,color='white')
+    else:
         for i in items:
             i.draw()
 def update():
@@ -60,7 +60,7 @@ def game_complete():
     global current,items,animations,gamecomplete
     stop_animations(animations)
     if current==FINAL_LEVEL:
-        game_complete=True
+        gamecomplete=True
     else:
         current=current+1
         items=[]
@@ -84,6 +84,7 @@ def on_mouse_down(pos):
             else:
                 game_over()
 pgzrun.go()
+
 
 
 
